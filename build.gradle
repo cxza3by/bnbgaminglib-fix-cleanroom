@@ -59,7 +59,7 @@ unimined.minecraft {
         }
         loader "0.6.13-alpha"
         runs.all {
-            systemProperty("crl.dev.mixin", "${mod_id}.mixin.json")
+            systemProperty("crl.dev.mixin", "mixins.${mod_id}.json")
             args += ['--username', minecraft_username]
             def extraArgs = extra_jvm_args
             if (extraArgs != null && !extraArgs.trim().isEmpty()) {
@@ -116,7 +116,7 @@ sourceSets {
                 property('mod_id', mod_id)
                 property('mod_name', mod_name)
                 property('mod_version', mod_version)
-                property('package', "${root_package}.${mod_id}")
+                property('package', root_package)
             }
             resources {
                 property('mod_id', mod_id)
@@ -186,7 +186,7 @@ jar {
         manifest {
             def attribute_map = [:]
             attribute_map['ModType'] = "CRL"
-            attribute_map['MixinConfigs'] = "${mod_id}.mixin.json"
+            attribute_map['MixinConfigs'] = "mixins.${mod_id}.json"
             if (configurations.contain.size() > 0) {
                 attribute_map['ContainedDeps'] = configurations.contain.collect { it.name }.join(' ')
                 attribute_map['NonModDeps'] = true
